@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termodinamiğin Sıfırıncı Yasası - Fizik Dünyası</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Termodinamiğin Sıfırıncı Yasası</h1>
+        <p>Termal denge kavramı.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Açıklama</h2>
+            <p>Eğer iki sistem ayrı ayrı üçüncü bir sistemle termal dengede ise, bu iki sistem de birbirleriyle termal dengededir.</p>
+        </section>
+
+        <section>
+            <h2>Simülasyon</h2>
+            <label for="temperature1">Cisim 1 Sıcaklığı (°C):</label>
+            <input type="number" id="temperature1" value="20">
+            <label for="temperature2">Cisim 2 Sıcaklığı (°C):</label>
+            <input type="number" id="temperature2" value="80">
+            <button id="startThermalEquilibrium">Termal Dengeyi Başlat</button>
+            <p>Denge Sıcaklığı: <span id="equilibriumTemperature"></span> °C</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Fizik Dünyası</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('startThermalEquilibrium').addEventListener('click', function() {
+            var temperature1 = parseFloat(document.getElementById('temperature1').value);
+            var temperature2 = parseFloat(document.getElementById('temperature2').value);
+
+            // Basit bir termal denge hesabı (eşit kütle ve özgül ısı varsayımı)
+            var equilibriumTemperature = (temperature1 + temperature2) / 2;
+            document.getElementById('equilibriumTemperature').innerText = equilibriumTemperature.toFixed(2);
+        });
+    </script>
+</body>
+</html>

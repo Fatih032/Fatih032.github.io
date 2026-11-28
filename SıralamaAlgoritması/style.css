@@ -1,0 +1,191 @@
+:root {
+    --color-primary: #3498db;      /* Default bar color */
+    --color-compare: #e74c3c;      /* Red for comparison */
+    --color-swap: #f1c40f;         /* Yellow for swap/pivot */
+    --color-sorted: #2ecc71;       /* Green for sorted */
+    --color-special: #e67e22;      /* Orange for special states */
+    --color-min: #9b59b6;          /* Purple for min element in selection sort */
+    --color-background: #f0f2f5;
+    --color-container-bg: white;
+    --color-header-bg: #2c3e50;
+    --color-header-text: white;
+    --color-text: #2c3e50;
+    --color-primary-hover: #2980b9;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: var(--color-background);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: var(--color-header-bg);
+    color: var(--color-header-text);
+    padding: 1rem;
+    text-align: center;
+}
+
+.controls {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 8px 16px;
+    cursor: pointer;
+    background-color: var(--color-primary);
+    color: var(--color-header-text);
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: var(--color-primary-hover);
+}
+
+button:disabled {
+    background-color: #95a5a6;
+    cursor: not-allowed;
+}
+
+#array-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: var(--color-container-bg);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 1000px;
+}
+
+.bar {
+    width: 20px;
+    margin: 0 2px;
+    background-color: var(--color-primary);
+    transition: height 0.1s ease;
+}
+
+#stats {
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+#algo-info-panel {
+    background-color: var(--color-container-bg);
+    padding: 15px;
+    margin: 10px auto;
+    width: 90%;
+    max-width: 1000px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+#algo-title {
+    margin-top: 0;
+    color: var(--color-text);
+    margin-bottom: 10px;
+}
+
+#pseudocode-panel {
+    background-color: #f8f9fa;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: left;
+    white-space: pre-wrap;
+    font-size: 0.9rem;
+    border: 1px solid #ddd;
+}
+
+.code-line {
+    padding: 2px 5px;
+    display: block;
+}
+
+.code-line.active {
+    background-color: var(--color-swap);
+    color: #000;
+    font-weight: bold;
+}
+
+/* Tema: Orman */
+body.theme-forest {
+    --color-primary: #27ae60;
+    --color-compare: #c0392b;
+    --color-swap: #f39c12;
+    --color-sorted: #16a085;
+    --color-special: #d35400;
+    --color-min: #8e44ad;
+    --color-background: #ecf0f1;
+    --color-header-bg: #2c3e50;
+    --color-primary-hover: #229954;
+}
+
+/* Tema: Okyanus */
+body.theme-ocean {
+    --color-primary: #3498db;
+    --color-compare: #e74c3c;
+    --color-swap: #f1c40f;
+    --color-sorted: #1abc9c;
+    --color-special: #e67e22;
+    --color-min: #9b59b6;
+    --color-background: #cce7ff;
+    --color-container-bg: #eff8ff;
+    --color-header-bg: #2980b9;
+    --color-primary-hover: #217dbb;
+}
+
+/* Tema: Gün Batımı */
+body.theme-sunset {
+    --color-primary: #e67e22;
+    --color-compare: #c0392b;
+    --color-sorted: #27ae60;
+    --color-background: #fbe9e7;
+    --color-container-bg: #fff3e0;
+    --color-header-bg: #d84315;
+    --color-primary-hover: #d35400;
+}
+
+/* Kıyaslama Modu Stilleri */
+.comparison-mode {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    height: auto !important;
+    align-items: start !important;
+    padding-bottom: 50px !important;
+}
+
+.algo-container {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.sub-array-container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 150px;
+    width: 100%;
+    margin-top: 10px;
+}

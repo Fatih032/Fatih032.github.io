@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termodinamiğin İkinci Yasası - Fizik Dünyası</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Termodinamiğin İkinci Yasası</h1>
+        <p>Entropi kavramı ve kendiliğinden süreçler.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Açıklama</h2>
+            <p>İzole bir sistemin entropisi zamanla artar veya en iyi ihtimalle sabit kalır.</p>
+            <p>Formül: \( \Delta S \geq 0 \)</p>
+        </section>
+
+        <section>
+            <h2>Simülasyon</h2>
+            <p>Burada entropi artışını gösteren bir simülasyon olacak.</p>
+            <button id="startFreeExpansion">Serbest Genleşmeyi Başlat</button>
+            <p>Entropi Değişimi: <span id="entropyChange"></span></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Fizik Dünyası</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('startFreeExpansion').addEventListener('click', function() {
+            // Basit bir serbest genleşme örneği
+            var initialVolume = 1;
+            var finalVolume = 2;
+            var entropyChange = Math.log(finalVolume / initialVolume); // İdeal gaz için
+
+            document.getElementById('entropyChange').innerText = entropyChange.toFixed(2);
+        });
+    </script>
+</body>
+</html>

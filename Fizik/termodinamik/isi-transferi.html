@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isı Transferi - Fizik Dünyası</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Isı Transferi</h1>
+        <p>Isı transferi yöntemleri: iletim, konveksiyon, radyasyon.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>İletim</h2>
+            <p>Isının bir madde içindeki atomlar veya moleküller aracılığıyla aktarılmasıdır.</p>
+        </section>
+
+        <section>
+            <h2>Simülasyon</h2>
+            <label for="conductivity">Malzeme Isı İletim Katsayısı:</label>
+            <input type="number" id="conductivity" value="200">
+            <label for="temperatureHot">Sıcak Taraf Sıcaklığı (°C):</label>
+            <input type="number" id="temperatureHot" value="100">
+            <label for="temperatureCold">Soğuk Taraf Sıcaklığı (°C):</label>
+            <input type="number" id="temperatureCold" value="20">
+            <button id="calculateHeatTransfer">Isı Transferini Hesapla</button>
+            <p>Isı Akışı: <span id="heatFlow"></span> W/m²</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Fizik Dünyası</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('calculateHeatTransfer').addEventListener('click', function() {
+            var conductivity = parseFloat(document.getElementById('conductivity').value);
+            var temperatureHot = parseFloat(document.getElementById('temperatureHot').value);
+            var temperatureCold = parseFloat(document.getElementById('temperatureCold').value);
+
+            // Basit bir ısı iletimi hesabı
+            var heatFlow = conductivity * (temperatureHot - temperatureCold);
+
+            document.getElementById('heatFlow').innerText = heatFlow.toFixed(2);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enerji ve İş - Fizik Dünyası</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Enerji ve İş</h1>
+        <p>Enerji ve iş kavramları hakkında temel bilgiler.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Enerji</h2>
+            <p>Enerji, iş yapabilme yeteneğidir. Birçok farklı enerji türü vardır.</p>
+            <p>Birim: Joule (J)</p>
+        </section>
+
+        <section>
+            <h2>İş</h2>
+            <p>İş, bir kuvvetin bir nesneyi belirli bir mesafe boyunca hareket ettirmesiyle yapılır.</p>
+            <p>Formül: \( W = F \cdot d \cdot \cos(\theta) \)</p>
+        </section>
+
+        <section>
+            <h2>Simülasyon</h2>
+            <label for="force">Kuvvet (N):</label>
+            <input type="number" id="force" value="10">
+            <label for="distance">Mesafe (m):</label>
+            <input type="number" id="distance" value="5">
+            <label for="angle">Açı (°):</label>
+            <input type="number" id="angle" value="0">
+            <button id="calculateWork">İşi Hesapla</button>
+            <p>Yapılan İş: <span id="work"></span> J</p>
+            <canvas id="workCanvas" width="400" height="200"></canvas>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Fizik Dünyası</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('calculateWork').addEventListener('click', function() {
+            var force = parseFloat(document.getElementById('force').value);
+            var distance = parseFloat(document.getElementById('distance').value);
+            var angle = parseFloat(document.getElementById('angle').value) * Math.PI / 180;
+            var work = force * distance * Math.cos(angle);
+            document.getElementById('work').innerText = work.toFixed(2);
+
+            // Canvas çizimi
+            var canvas = document.getElementById('workCanvas');
+            var ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Kuvvet vektörünü çiz
+            ctx.beginPath();
+            ctx.moveTo(50, 150);
+            ctx.lineTo(50 + distance * 20, 150 - force * Math.sin(angle) * 10);
+            ctx.strokeStyle = 'blue';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Mesafe çizgisini çiz
+            ctx.beginPath();
+            ctx.moveTo(50, 150);
+            ctx.lineTo(50 + distance * 20, 150);
+            ctx.strokeStyle = 'green';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.font = "12px Arial";
+            ctx.fillStyle = "black";
+            ctx.fillText("Kuvvet", 50 + distance * 20, 140 - force * Math.sin(angle) * 10);
+            ctx.fillText("Mesafe", 50 + distance * 20, 170);
+        });
+    </script>
+</body>
+</html>

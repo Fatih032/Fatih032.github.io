@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elektromanyetik İndüksiyon - Fizik Dünyası</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Elektromanyetik İndüksiyon</h1>
+        <p>Elektromanyetik indüksiyon hakkında temel bilgiler.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Faraday Yasası</h2>
+            <p>Değişen bir manyetik alanın bir iletkende elektromotor kuvveti (EMK) indüklediğini belirtir.</p>
+            <p>Formül: \( \mathcal{E} = -N \frac{d\Phi_B}{dt} \)</p>
+        </section>
+
+        <section>
+            <h2>Simülasyon</h2>
+            <label for="numTurns">Sarım Sayısı:</label>
+            <input type="number" id="numTurns" value="100">
+            <label for="magneticFluxChange">Manyetik Akı Değişimi (Wb/s):</label>
+            <input type="number" id="magneticFluxChange" value="0.1">
+            <button id="calculateInducedEMF">EMK'yı Hesapla</button>
+            <p>İndüklenen EMK: <span id="inducedEMF"></span> V</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Fizik Dünyası</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('calculateInducedEMF').addEventListener('click', function() {
+            var numTurns = parseFloat(document.getElementById('numTurns').value);
+            var magneticFluxChange = parseFloat(document.getElementById('magneticFluxChange').value);
+
+            // İndüklenen EMK hesabı
+            var inducedEMF = -numTurns * magneticFluxChange;
+
+            document.getElementById('inducedEMF').innerText = inducedEMF.toFixed(2);
+        });
+    </script>
+</body>
+</html>

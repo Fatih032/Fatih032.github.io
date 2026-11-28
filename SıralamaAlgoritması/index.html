@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sıralama Algoritmaları Görselleştirici</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Sıralama Algoritmaları Görselleştirici</h1>
+        <div class="controls">
+            <button id="generateBtn">Yeni Dizi Oluştur</button>
+            <button id="bestCaseBtn">En İyi Durum</button>
+            <button id="worstCaseBtn">En Kötü Durum</button>
+            <span class="separator">|</span>
+            <button id="stepBackwardBtn" disabled title="Geri Adım">⏪</button>
+            <button id="playPauseBtn" disabled title="Oynat/Durdur">⏯</button>
+            <button id="stepForwardBtn" disabled title="İleri Adım">⏩</button>
+            <span class="separator">|</span>
+            <label for="speedRange">Hız:</label>
+            <input type="range" id="speedRange" min="1" max="100" value="50">
+            <span class="separator">|</span>
+            <label for="sizeRange">Boyut:</label>
+            <input type="range" id="sizeRange" min="10" max="100" value="50">
+            <span class="separator">|</span>
+            <label for="themeSelector">Tema:</label>
+            <select id="themeSelector">
+                <option value="default">Varsayılan</option>
+                <option value="forest">Orman</option>
+                <option value="ocean">Okyanus</option>
+                <option value="sunset">Gün Batımı</option>
+            </select>
+            <span class="separator">|</span>
+            <input type="text" id="customArrayInput" placeholder="10, 50, 23..." style="width: 120px; padding: 5px;">
+            <button id="loadCustomBtn">Yükle</button>
+            <span class="separator">|</span>
+            <button class="algo-btn" data-algo="bubble">Bubble Sort</button>
+            <button class="algo-btn" data-algo="quick">Quick Sort</button>
+            <button class="algo-btn" data-algo="selection">Selection Sort</button>
+            <button class="algo-btn" data-algo="merge">Merge Sort</button>
+            <button class="algo-btn" data-algo="insertion">Insertion Sort</button>
+            <button class="algo-btn" data-algo="heap">Heap Sort</button>
+            <button class="algo-btn" data-algo="shell">Shell Sort</button>
+            <button class="algo-btn" data-algo="radix">Radix Sort</button>
+            <button class="algo-btn" data-algo="cocktail">Cocktail Sort</button>
+            <button class="algo-btn" data-algo="gnome">Gnome Sort</button>
+            <button class="algo-btn" data-algo="comb">Comb Sort</button>
+            <button class="algo-btn" data-algo="counting">Counting Sort</button>
+            <button class="algo-btn" data-algo="bitonic">Bitonic Sort</button>
+            <button class="algo-btn" data-algo="pancake">Pancake Sort</button>
+            <button class="algo-btn" data-algo="oddeven">Odd-Even Sort</button>
+            <button class="algo-btn" data-algo="bogo">Bogo Sort</button>
+            <button class="algo-btn" data-algo="cycle">Cycle Sort</button>
+            <button class="algo-btn" data-algo="timsort">Tim Sort</button>
+            <button class="algo-btn" data-algo="introsort">Intro Sort</button>
+            <button class="algo-btn" data-algo="dualpivotquick">Dual-Pivot Quick</button>
+            <button class="algo-btn" data-algo="threewaymerge">3-Way Merge</button>
+            <button class="algo-btn" data-algo="threewayquick">3-Way Quick</button>
+            <button class="algo-btn" data-algo="circlesort">Circle Sort</button>
+            <button class="algo-btn" data-algo="oddevenmerge">Odd-Even Merge</button>
+            <button class="algo-btn" data-algo="msdradix">MSD Radix</button>
+            <button class="algo-btn" data-algo="treesort">Tree Sort</button>
+            <button class="algo-btn" data-algo="strandsort">Strand Sort</button>
+            <button class="algo-btn" data-algo="ternaryheap">Ternary Heap</button>
+            <button class="algo-btn" data-algo="splaysort">Splay Sort</button>
+            <button class="algo-btn" data-algo="bucketsort">Bucket Sort</button>
+            <button class="algo-btn" data-algo="pigeonholesort">Pigeonhole Sort</button>
+            <button class="algo-btn" data-algo="flashsort">Flash Sort</button>
+            <button class="algo-btn" data-algo="americanflagsort">American Flag</button>
+            <button class="algo-btn" data-algo="beadsort">Bead Sort</button>
+            <button class="algo-btn" data-algo="binaryradixsort">Binary Radix</button>
+            <button class="algo-btn" data-algo="proxmapsort">Proxmap Sort</button>
+            <button class="algo-btn" data-algo="interpolationsort">Interpolation</button>
+            <button class="algo-btn" data-algo="byteradixsort">Byte Radix</button>
+            <button class="algo-btn" data-algo="skasort">Ska Sort</button>
+            <button class="algo-btn" data-algo="tournamentsort">Tournament Sort</button>
+            <button class="algo-btn" data-algo="librarysort">Library Sort</button>
+            <span class="separator">|</span>
+            <button id="compareBtn">Kıyasla</button>
+        </div>
+    </header>
+
+    <main>
+        <div id="array-container"></div>
+        <div id="algo-info-panel">
+            <h3 id="algo-title">Algoritma Bilgisi</h3>
+            <p id="algo-desc">Bir algoritma seçerek çalışma mantığını burada görebilirsiniz.</p>
+            <div id="pseudocode-panel"></div>
+        </div>
+        <div id="stats">
+            <p>Durum: <span id="status">Hazır</span></p>
+            <p>Karşılaştırma Sayısı: <span id="comparisons">0</span></p>
+            <p>Geçen Süre: <span id="time-elapsed">0ms</span></p>
+            <p>Zaman Karmaşıklığı: <span id="time-complexity">-</span></p>
+            <p>Alan Karmaşıklığı: <span id="space-complexity">-</span></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Fatih032 - Sıralama Görselleştirici</p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

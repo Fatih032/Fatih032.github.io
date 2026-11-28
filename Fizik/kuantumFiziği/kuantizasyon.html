@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuantizasyon - Fizik Dünyası</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Kuantizasyon</h1>
+        <p>Fiziksel niceliklerin belirli, ayrık değerler alabilmesi.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Açıklama</h2>
+            <p>Enerji, momentum, açısal momentum gibi bazı fiziksel nicelikler sürekli değerler yerine yalnızca belirli, ayrık değerler alabilirler. Bu duruma kuantizasyon denir.</p>
+        </section>
+
+        <section>
+            <h2>Simülasyon</h2>
+            <label for="atomSelect">Atom Seç:</label>
+            <select id="atomSelect">
+                <option value="hydrogen">Hidrojen</option>
+                <option value="helium">Helyum</option>
+                <option value="lithium">Lityum</option>
+            </select>
+            <canvas id="energyLevelsCanvas" width="400" height="300"></canvas>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Fizik Dünyası</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        var canvas = document.getElementById('energyLevelsCanvas');
+        var ctx = canvas.getContext('2d');
+        var atomSelect = document.getElementById('atomSelect');
+
+        function drawEnergyLevels(atom) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.font = "14px Arial";
+            ctx.fillStyle = "black";
+
+            if (atom === 'hydrogen') {
+                // Hidrojen atomu enerji seviyeleri (basitleştirilmiş)
+                ctx.fillText("n=1", 50, 250);
+                ctx.fillRect(100, 245, 200, 5);
+
+                ctx.fillText("n=2", 50, 150);
+                ctx.fillRect(100, 145, 200, 5);
+
+                ctx.fillText("n=3", 50, 70);
+                ctx.fillRect(100, 65, 200, 5);
+            } else if (atom === 'helium') {
+                // Helyum atomu enerji seviyeleri (basitleştirilmiş)
+                ctx.fillText("1s", 50, 250);
+                ctx.fillRect(100, 245, 200, 5);
+
+                ctx.fillText("2s", 50, 150);
+                ctx.fillRect(100, 145, 200, 5);
+            } else if (atom === 'lithium') {
+                // Lityum atomu enerji seviyeleri (basitleştirilmiş)
+                ctx.fillText("1s", 50, 250);
+                ctx.fillRect(100, 245, 200, 5);
+
+                ctx.fillText("2s", 50, 150);
+                ctx.fillRect(100, 145, 200, 5);
+            }
+        }
+
+        atomSelect.addEventListener('change', function() {
+            drawEnergyLevels(this.value);
+        });
+
+        // İlk çizim
+        drawEnergyLevels('hydrogen');
+    </script>
+</body>
+</html>

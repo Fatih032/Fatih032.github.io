@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eğik Atış Simülasyonu - Fizik Dünyası</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Eğik Atış Simülasyonu</h1>
+        <p>Başlangıç hızı ve açıyı ayarlayarak atışı gözlemleyin.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Simülasyon Ayarları</h2>
+            <label for="initialVelocity">Başlangıç Hızı (m/s):</label>
+            <input type="number" id="initialVelocity" value="20">
+            <label for="angle">Açı (°):</label>
+            <input type="number" id="angle" value="45">
+            <button id="startSimulation">Başlat</button>
+        </section>
+
+        <section>
+            <h2>Simülasyon</h2>
+            <canvas id="projectileCanvas" width="600" height="400"></canvas>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Fizik Dünyası</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        var canvas = document.getElementById('projectileCanvas');
+        var ctx = canvas.getContext('2d');
+        var initialVelocityInput = document.getElementById('initialVelocity');
+        var angleInput = document.getElementById('angle');
+        var startSimulationButton = document.getElementById('startSimulation');
+
+        startSimulationButton.addEventListener('click', function() {
+            var initialVelocity = parseFloat(initialVelocityInput.value);
+            var angle = parseFloat(angleInput.value) * Math.PI / 180; // Dereceden radyana çevir
+
+            simulateProjectile(initialVelocity, angle);
+        });
+
+        function simulateProjectile(initialVelocity, angle) {
+            var gravity = 9.81; // Yerçekimi ivmesi
+            var time = 0;
+            var x = 0;
+            var y = canvas.height; // Başlangıç yüksekliği canvas'ın en altı
+
+            // Başlangıç hız bileşenleri
+            var vx = initialVelocity * Math.cos(angle);
+            var vy = initialVelocity * Math.sin(angle);
+
+            // Simülasyon döngüsü
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height); // Canvas'ı temizle
+
+                // Yeni pozisyonu hesapla
+                x = vx * time;
+                y = canvas.height - (vy * time - 0.5 * gravity * time * time);
+
+                // Topu çiz
+                ctx.beginPath();
+                ctx.arc(x, y, 5, 0, Math.PI * 2);
+                ctx.fillStyle = 'red';
+                ctx.fill();
+
+                time += 0.1;
+
+                // Eğer top yere çarptıysa veya canvas dışına çıktıysa dur
+                if (y > canvas.height || x > canvas.width) {
+                    return;
+                }
+
+                requestAnimationFrame(draw);
+            }
+
+            draw();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapasitörler ve Dielektrikler - Fizik Dünyası</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Kapasitörler ve Dielektrikler</h1>
+        <p>Kapasitörler ve dielektrik malzemeler hakkında temel bilgiler.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Kapasitör</h2>
+            <p>Elektrik enerjisi depolayan bir devre elemanıdır.</p>
+            <p>Formül: \( C = \frac{Q}{V} \)</p>
+        </section>
+
+        <section>
+            <h2>Simülasyon</h2>
+            <label for="voltage">Voltaj (V):</label>
+            <input type="number" id="voltage" value="12">
+            <label for="plateArea">Plaka Alanı (m²):</label>
+            <input type="number" id="plateArea" value="0.01">
+            <label for="plateDistance">Plaka Mesafesi (m):</label>
+            <input type="number" id="plateDistance" value="0.001">
+            <label for="dielectricConstant">Dielektrik Sabiti:</label>
+            <input type="number" id="dielectricConstant" value="1">
+            <button id="calculateCapacitance">Kapasitansı Hesapla</button>
+            <p>Kapasitans: <span id="capacitance"></span> F</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Fizik Dünyası</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('calculateCapacitance').addEventListener('click', function() {
+            var voltage = parseFloat(document.getElementById('voltage').value);
+            var plateArea = parseFloat(document.getElementById('plateArea').value);
+            var plateDistance = parseFloat(document.getElementById('plateDistance').value);
+            var dielectricConstant = parseFloat(document.getElementById('dielectricConstant').value);
+
+            // Kapasitans hesabı
+            var permittivity = 8.854e-12; // Boşluğun dielektrik geçirgenliği
+            var capacitance = (dielectricConstant * permittivity * plateArea) / plateDistance;
+
+            document.getElementById('capacitance').innerText = capacitance.toExponential(2);
+        });
+    </script>
+</body>
+</html>
