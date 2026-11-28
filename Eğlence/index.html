@@ -282,13 +282,17 @@
         }
         .gallery {
             display: flex;
-            gap: 1.5rem;
+            gap: 2rem;
             overflow-x: auto;
-            padding: 1rem 0;
+            padding: 2rem 4rem;
             margin: 3rem 0;
-            justify-content: center;
+            justify-content: flex-start;
             scrollbar-width: thin;
             scrollbar-color: var(--angela-pink) var(--bg-dark);
+            scroll-snap-type: x mandatory;
+        }
+        .gallery::-webkit-scrollbar {
+            height: 10px;
         }
         .gallery::-webkit-scrollbar {
             height: 8px;
@@ -305,14 +309,15 @@
         }
         .gallery-item {
             flex: 0 0 auto;
-            width: 300px;
-            height: 300px;
-            border-radius: 20px;
+            width: 320px;
+            height: 320px;
+            border-radius: 24px;
             overflow: hidden;
-            border: 3px solid var(--angela-pink);
+            border: 4px solid var(--angela-pink);
             transition: all 0.3s;
             background: linear-gradient(45deg, #ff69b4, #9932cc);
             position: relative;
+            scroll-snap-align: center;
         }
         .gallery-item:hover {
             transform: scale(1.08) rotate(-2deg);
