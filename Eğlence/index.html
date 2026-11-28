@@ -281,36 +281,59 @@
             min-height: 1.5rem;
         }
         .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            display: flex;
             gap: 1.5rem;
+            overflow-x: auto;
+            padding: 1rem 0;
             margin: 3rem 0;
+            justify-content: center;
+            scrollbar-width: thin;
+            scrollbar-color: var(--angela-pink) var(--bg-dark);
+        }
+        .gallery::-webkit-scrollbar {
+            height: 8px;
+        }
+        .gallery::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        .gallery::-webkit-scrollbar-thumb {
+            background: var(--angela-pink);
+            border-radius: 4px;
+        }
+        .gallery::-webkit-scrollbar-thumb:hover {
+            background: var(--angela-gold);
         }
         .gallery-item {
-            aspect-ratio: 1;
-            border-radius: 15px;
+            flex: 0 0 auto;
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
             overflow: hidden;
-            border: 2px solid var(--angela-pink);
-            position: relative;
-            transition: transform 0.3s;
+            border: 3px solid var(--angela-pink);
+            transition: all 0.3s;
             background: linear-gradient(45deg, #ff69b4, #9932cc);
+            position: relative;
         }
-        .gallery-item:hover { transform: scale(1.05); }
+        .gallery-item:hover {
+            transform: scale(1.08) rotate(-2deg);
+            border-color: var(--angela-gold);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+        }
         .gallery-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
         }
-        .gallery-item::after {
-            content: attr(data-name);
+        .gallery-caption {
             position: absolute;
             bottom: 0; left: 0; right: 0;
-            background: rgba(0,0,0,0.7);
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
             color: white;
-            padding: 0.5rem;
-            text-align: center;
+            padding: 1rem;
             font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
         }
         .social {
             text-align: center;
@@ -376,12 +399,13 @@
     </section>
     <section id="gallery" class="gallery">
         <h2 class="section-title">📸 Angela Koleksiyonu</h2>
-        <div class="gallery-item"><img src="https://placehold.co/300x300/ff69b4/ffffff?text=G%C3%BCzel+Angela" alt="Güzel Angela" class="gallery-img"></div>
-        <div class="gallery-item"><img src="https://placehold.co/300x300/9932cc/ffffff?text=Krali%C3%A7e+Modu" alt="Kraliçe Modu" class="gallery-img"></div>
-        <div class="gallery-item"><img src="https://placehold.co/300x300/ff1493/ffffff?text=Sihirli+Kanatlar" alt="Sihirli Kanatlar" class="gallery-img"></div>
-        <div class="gallery-item"><img src="https://placehold.co/300x300/dda0dd/ffffff?text=Pembe+R%C5%9fyalar" alt="Pembe Rüyalar" class="gallery-img"></div>
-        <div class="gallery-item"><img src="https://placehold.co/300x300/8b008b/ffffff?text=Sava%C5%9F+Modu" alt="Savaş Modu" class="gallery-img"></div>
-        <div class="gallery-item"><img src="https://placehold.co/300x300/ffd700/000000?text=Medine+%26+Angela" alt="Medine & Angela" class="gallery-img"></div>
+        <p style="text-align: center; color: var(--text-secondary); margin-bottom: 1rem;">👈👉 Sol-sağ kaydırarak görüntüleyebilirsin</p>
+        <div class="gallery-item"><img src="angela1.jpg" alt="Angela MLBB" class="gallery-img"><div class="gallery-caption">Angela 🎀</div></div>
+        <div class="gallery-item"><img src="https://placehold.co/300x300/9932cc/ffffff?text=Krali%C3%A7e+Modu" alt="Kraliçe Modu" class="gallery-img"><div class="gallery-caption">Kraliçe Modu</div></div>
+        <div class="gallery-item"><img src="https://placehold.co/300x300/ff1493/ffffff?text=Sihirli+Kanatlar" alt="Sihirli Kanatlar" class="gallery-img"><div class="gallery-caption">Sihirli Kanatlar</div></div>
+        <div class="gallery-item"><img src="https://placehold.co/300x300/dda0dd/ffffff?text=Pembe+R%C5%9fyalar" alt="Pembe Rüyalar" class="gallery-img"><div class="gallery-caption">Pembe Rüyalar</div></div>
+        <div class="gallery-item"><img src="https://placehold.co/300x300/8b008b/ffffff?text=Sava%C5%9F+Modu" alt="Savaş Modu" class="gallery-img"><div class="gallery-caption">Savaş Modu</div></div>
+        <div class="gallery-item"><img src="https://placehold.co/300x300/ffd700/000000?text=Medine+%26+Angela" alt="Medine & Angela" class="gallery-img"><div class="gallery-caption">Medine & Angela</div></div>
     </section>
     <section id="social" class="social">
         <h2 class="section-title">🤝 İletişim</h2>
