@@ -148,6 +148,7 @@
     <section class="hero" id="home">
         <h1>Merhaba Medine! 👑</h1>
         <h2>MLBB'deki Angela Kraliçesine Özel</h2>
+        <img src="https://placehold.co/400x500/ff69b4/ffffff?text=Angela+🎀" alt="Angela MLBB" class="hero-image" style="width: 280px; height: auto; border-radius: 20px; border: 4px solid var(--angela-gold); box-shadow: 0 0 40px rgba(255, 105, 180, 0.6); margin-bottom: 1.5rem; animation: float 3s ease-in-out infinite;">
         <p>Bu sayfa, sana ve sevdiğin Angela karakterine eğlence amaçlı hazırlanmış bir hediyedir. 🎀✨</p>
         <button class="cta-button" onclick="startConfetti()">🎉 Kutlamaya Başla!</button>
     </section>
@@ -171,7 +172,7 @@
                 <div class="info-box">
                     <h3>🎀 Medine İçin Mesaj</h3>
                     <p>Medine, Angela'yı oynarken sen de ona benziyorsun: güzel, güçlü ve koruyucu! 💪✨</p>
-                    <p>Sana doğruyuyorum: "Sen gerçek Angela'sın!"</p>
+                    <p>Sana söylüyorum: "Sen gerçek Angela'sın!"</p>
                 </div>
             </div>
         </div>
@@ -295,6 +296,12 @@
             background: linear-gradient(45deg, #ff69b4, #9932cc);
         }
         .gallery-item:hover { transform: scale(1.05); }
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
         .gallery-item::after {
             content: attr(data-name);
             position: absolute;
@@ -369,12 +376,12 @@
     </section>
     <section id="gallery" class="gallery">
         <h2 class="section-title">📸 Angela Koleksiyonu</h2>
-        <div class="gallery-item" data-name="Güzel Angela"></div>
-        <div class="gallery-item" data-name="Kraliçe Modu"></div>
-        <div class="gallery-item" data-name="Sihirli Kanatlar"></div>
-        <div class="gallery-item" data-name="Pembe Rüyalar"></div>
-        <div class="gallery-item" data-name="Savaş Modu"></div>
-        <div class="gallery-item" data-name="Medine & Angela"></div>
+        <div class="gallery-item"><img src="https://placehold.co/300x300/ff69b4/ffffff?text=G%C3%BCzel+Angela" alt="Güzel Angela" class="gallery-img"></div>
+        <div class="gallery-item"><img src="https://placehold.co/300x300/9932cc/ffffff?text=Krali%C3%A7e+Modu" alt="Kraliçe Modu" class="gallery-img"></div>
+        <div class="gallery-item"><img src="https://placehold.co/300x300/ff1493/ffffff?text=Sihirli+Kanatlar" alt="Sihirli Kanatlar" class="gallery-img"></div>
+        <div class="gallery-item"><img src="https://placehold.co/300x300/dda0dd/ffffff?text=Pembe+R%C5%9fyalar" alt="Pembe Rüyalar" class="gallery-img"></div>
+        <div class="gallery-item"><img src="https://placehold.co/300x300/8b008b/ffffff?text=Sava%C5%9F+Modu" alt="Savaş Modu" class="gallery-img"></div>
+        <div class="gallery-item"><img src="https://placehold.co/300x300/ffd700/000000?text=Medine+%26+Angela" alt="Medine & Angela" class="gallery-img"></div>
     </section>
     <section id="social" class="social">
         <h2 class="section-title">🤝 İletişim</h2>
