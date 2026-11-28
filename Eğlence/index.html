@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medine'nin Angela Dünyası 🎀 | MLBB Eğlence Sayfası</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --angela-pink: #ff69b4;
+            --angela-purple: #9932cc;
+            --angela-gold: #ffd700;
+            --bg-dark: #0a0a12;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #ffffff;
+            --text-secondary: #ffb6c1;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        h1, h2, h3 { font-family: 'Pacifico', 'Poppins', cursive; }
+        .stars {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: twinkle var(--duration) infinite alternate;
+        }
+        @keyframes twinkle {
+            from { opacity: 0.3; transform: scale(1); }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 10%;
+            background: rgba(10, 10, 18, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--angela-pink);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--angela-gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo span { color: var(--angela-pink); }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+        .nav-links a:hover { color: var(--angela-pink); }
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            position: relative;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a12 100%);
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: var(--angela-gold);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            animation: float 3s ease-in-out infinite;
+        }
+        .hero h2 {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            color: var(--angela-pink);
+            margin-bottom: 1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, var(--angela-pink), var(--angela-purple));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.7);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="confetti-canvas"></canvas>
+    <div class="stars" id="stars"></div>
+    <nav>
+        <a href="#" class="logo">🎀 <span>Medine</span>Angela</a>
+        <ul class="nav-links">
+            <li><a href="#about">Hakkında</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#gallery">Galeri</a></li>
+            <li><a href="#social">İletişim</a></li>
+        </ul>
+    </nav>
+    <section class="hero" id="home">
+        <h1>Merhaba Medine! 👑</h1>
+        <h2>MLBB'deki Angela Kraliçesine Özel</h2>
+        <p>Bu sayfa, sana ve sevdiğin Angela karakterine eğlence amaçlı hazırlanmış bir hediyedir. 🎀✨</p>
+        <button class="cta-button" onclick="startConfetti()">🎉 Kutlamaya Başla!</button>
+    </section>
+    <section id="about" class="angela-card">
+        <div class="angela-card-content">
+            <h2 class="section-title">📜 Angela Kim?</h2>
+            <div class="grid-2">
+                <div class="info-box">
+                    <h3>🎭 Kimlik</h3>
+                    <p><strong>Ad:</strong> Angela</p>
+                    <p><strong>Oyun:</strong> Mobile Legends: Bang Bang</p>
+                    <p><strong>Rol:</strong> Support / Tank</p>
+                    <p><strong>Sınıf:</strong> Specialty</p>
+                </div>
+                <div class="info-box">
+                    <h3>💖 Özellikler</h3>
+                    <p>Takım arkadaşlarını koruyan bir kalkan kızı!</p>
+                    <p>Güçlü susturma ve kanatlı saldırılarıyla dikkat çeker.</p>
+                    <p>Güzel, kahraman ve ölümsüz bir karakter.</p>
+                </div>
+                <div class="info-box">
+                    <h3>🎀 Medine İçin Mesaj</h3>
+                    <p>Medine, Angela'yı oynarken sen de ona benziyorsun: güzel, güçlü ve koruyucu! 💪✨</p>
+                    <p>Sana doğruyuyorum: "Sen gerçek Angela'sın!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<style>
+        .angela-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 2px solid var(--angela-pink);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 2rem auto;
+            box-shadow: 0 0 40px rgba(255, 105, 180, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .angela-card::before {
+            content: "";
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--angela-pink), transparent);
+            animation: rotate 10s linear infinite;
+            opacity: 0.3;
+        }
+        .angela-card-content { position: relative; z-index: 1; }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .section-title {
+            font-size: 2rem;
+            color: var(--angela-gold);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .info-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--angela-purple);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: transform 0.3s;
+        }
+        .info-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--angela-gold);
+        }
+        .info-box h3 {
+            color: var(--angela-pink);
+            margin-bottom: 0.5rem;
+        }
+        .quiz-section {
+            background: var(--card-bg);
+            border: 2px solid var(--angela-purple);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+        .question {
+            font-size: 1.3rem;
+            color: var(--angela-gold);
+            margin-bottom: 1.5rem;
+        }
+        .options {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .option-btn {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--angela-pink);
+            border-radius: 10px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .option-btn:hover {
+            background: var(--angela-pink);
+            color: white;
+        }
+        .option-btn.correct {
+            background: #4caf50;
+            border-color: #4caf50;
+        }
+        .option-btn.wrong {
+            background: #f44336;
+            border-color: #f44336;
+        }
+        .quiz-result {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            min-height: 1.5rem;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        .gallery-item {
+            aspect-ratio: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--angela-pink);
+            position: relative;
+            transition: transform 0.3s;
+            background: linear-gradient(45deg, #ff69b4, #9932cc);
+        }
+        .gallery-item:hover { transform: scale(1.05); }
+        .gallery-item::after {
+            content: attr(data-name);
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 0.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        .social {
+            text-align: center;
+            margin: 3rem 0;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .social-link {
+            width: 60px;
+            height: 60px;
+            background: var(--card-bg);
+            border: 2px solid var(--angela-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--angela-pink);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .social-link:hover {
+            background: var(--angela-pink);
+            color: white;
+            transform: rotate(15deg) scale(1.1);
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--angela-purple);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .angela-card { padding: 1.5rem; margin: 1rem; }
+        }
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+</style>
+
+    <section id="quiz" class="quiz-section">
+        <h2 class="section-title">🎮 Angela Quiz</h2>
+        <div class="question" id="quiz-question">1. Angela'nın en büyük gücü nedir?</div>
+        <div class="options" id="quiz-options">
+            <button class="option-btn" onclick="checkAnswer(this, false)">A. Uçmak</button>
+            <button class="option-btn" onclick="checkAnswer(this, true)">B. Takım arkadaşını korumak</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">C. Gizlemek</button>
+            <button class="option-btn" onclick="checkAnswer(this, false)">D. Yavaşlatmak</button>
+        </div>
+        <div class="quiz-result" id="quiz-result"></div>
+        <button class="cta-button" style="margin-top: 1rem;" onclick="nextQuestion()">Sonraki Soru ➡️</button>
+    </section>
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">📸 Angela Koleksiyonu</h2>
+        <div class="gallery-item" data-name="Güzel Angela"></div>
+        <div class="gallery-item" data-name="Kraliçe Modu"></div>
+        <div class="gallery-item" data-name="Sihirli Kanatlar"></div>
+        <div class="gallery-item" data-name="Pembe Rüyalar"></div>
+        <div class="gallery-item" data-name="Savaş Modu"></div>
+        <div class="gallery-item" data-name="Medine & Angela"></div>
+    </section>
+    <section id="social" class="social">
+        <h2 class="section-title">🤝 İletişim</h2>
+        <div class="social-links">
+            <a href="#" class="social-link" title="Instagram">📷</a>
+            <a href="#" class="social-link" title="WhatsApp">💬</a>
+            <a href="#" class="social-link" title="Discord">🎮</a>
+            <a href="#" class="social-link" title="TikTok">🎵</a>
+        </div>
+        <p style="margin-top: 1rem; color: var(--text-secondary);">Bu sayfa Medine'ye sevgilerle hazırlandı 💖</p>
+    </section>
+    <footer>
+        <p>&copy; 2026 Medine'nin Angela Dünyası | MLBB Fan Sayfası | Eğlence Amaçlı 🎀</p>
+    </footer>
+
+    <script>
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 80;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3 + 1 + 'px';
+                star.style.width = size;
+                star.style.height = size;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                star.style.setProperty('--duration', star.style.animationDuration);
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function startConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const particleCount = 100;
+            const colors = ['#ff69b4', '#ffd700', '#9932cc', '#ff1493', '#ffffff'];
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    vx: (Math.random() - 0.5) * 2,
+                    vy: Math.random() * 3 + 2,
+                    size: Math.random() * 5 + 2,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let active = 0;
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.1;
+                    if (p.y < canvas.height) {
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+                        active++;
+                    }
+                });
+                if (active > 0) requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        let currentQuestionIndex = 0;
+        const questions = [
+            {
+                q: "1. Angela'nın en büyük gücü nedir?",
+                options: ["A. Uçmak", "B. Takım arkadaşını korumak", "C. Gizlemek", "D. Yavaşlatmak"],
+                correct: 1
+            },
+            {
+                q: "2. Angela'nın kanatları hangi renktedir?",
+                options: ["A. Mavi", "B. Pembe/Mor", "C. Yeşil", "D. Siyah"],
+                correct: 1
+            },
+            {
+                q: "3. Angela'nın ana rolü nedir?",
+                options: ["A. Marksman", "B. Fighter", "C. Support", "D. Mage"],
+                correct: 2
+            }
+        ];
+
+        function checkAnswer(btn, isCorrect) {
+            const result = document.getElementById('quiz-result');
+            const options = document.querySelectorAll('.option-btn');
+            options.forEach(o => o.disabled = true);
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                result.textContent = "🎉 Doğru! Medine, sen gerçekten Angela'yı iyi bilirsin!";
+                result.style.color = "#4caf50";
+                startConfetti();
+            } else {
+                btn.classList.add('wrong');
+                result.textContent = "😅 Hadi, tekrar dene! Angela hala senin kraliçen.";
+                result.style.color = "#f44336";
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex >= questions.length) {
+                document.getElementById('quiz-question').textContent = "🏆 Quiz Bitti! Sen Angela'nın en büyük fanısın!";
+                document.getElementById('quiz-options').innerHTML = "";
+                document.getElementById('quiz-result').textContent = "Tebrikler Medine! 🎀";
+                const btn = document.querySelector('button[onclick="nextQuestion()"]');
+                if (btn) btn.style.display = "none";
+                return;
+            }
+            const q = questions[currentQuestionIndex];
+            document.getElementById('quiz-question').textContent = q.q;
+            document.getElementById('quiz-result').textContent = "";
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = "";
+            q.options.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.className = 'option-btn';
+                b.textContent = opt;
+                b.onclick = () => checkAnswer(b, i === q.correct);
+                optionsContainer.appendChild(b);
+            });
+            const nBtn = document.querySelector('button[onclick="nextQuestion()"]');
+            if (nBtn) nBtn.disabled = false;
+        }
+
+        window.onload = () => {
+            createStars();
+        };
+
+        window.onresize = () => {
+            const canvas = document.getElementById('confetti-canvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        };
+    </script>
+</body>
+</html>
