@@ -148,7 +148,7 @@
     <section class="hero" id="home">
         <h1>Merhaba Medine! 👑</h1>
         <h2>MLBB'deki Angela Kraliçesine Özel</h2>
-        <img src="angela1.jpg" alt="Angela MLBB" class="hero-image" style="width: 300px; height: auto; border-radius: 20px; border: 4px solid var(--angela-gold); box-shadow: 0 0 40px rgba(255, 105, 180, 0.8); margin-bottom: 1.5rem; animation: float 3s ease-in-out infinite;">
+        <img src="angela1.png" alt="Mobile Legends karakteri Angela" class="hero-image" fetchpriority="high">
         <p>Bu sayfa, sana ve sevdiğin Angela karakterine eğlence amaçlı hazırlanmış bir hediyedir. 🎀✨</p>
         <button class="cta-button" onclick="startConfetti()">🎉 Kutlamaya Başla!</button>
     </section>
@@ -280,65 +280,54 @@
             font-weight: 700;
             min-height: 1.5rem;
         }
-        .gallery {
-            display: flex;
-            gap: 2rem;
-            overflow-x: auto;
-            padding: 2rem 4rem;
-            margin: 3rem 0;
-            justify-content: flex-start;
-            scrollbar-width: thin;
-            scrollbar-color: var(--angela-pink) var(--bg-dark);
-            scroll-snap-type: x mandatory;
-        }
-        .gallery::-webkit-scrollbar {
-            height: 10px;
-        }
-        .gallery::-webkit-scrollbar {
-            height: 8px;
-        }
-        .gallery::-webkit-scrollbar-track {
-            background: var(--bg-dark);
-        }
-        .gallery::-webkit-scrollbar-thumb {
-            background: var(--angela-pink);
-            border-radius: 4px;
-        }
-        .gallery::-webkit-scrollbar-thumb:hover {
-            background: var(--angela-gold);
-        }
-        .gallery-item {
-            flex: 0 0 auto;
-            width: 320px;
-            height: 320px;
+        .hero-image {
+            width: min(300px, 80vw);
+            max-height: 42vh;
+            object-fit: contain;
             border-radius: 24px;
-            overflow: hidden;
-            border: 4px solid var(--angela-pink);
-            transition: all 0.3s;
-            background: linear-gradient(45deg, #ff69b4, #9932cc);
-            position: relative;
-            scroll-snap-align: center;
+            border: 3px solid var(--angela-gold);
+            box-shadow: 0 0 45px #ff69b450;
+            margin: 1rem 0 1.5rem;
         }
-        .gallery-item:hover {
-            transform: scale(1.08) rotate(-2deg);
-            border-color: var(--angela-gold);
-            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
-        }
-        .gallery-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .gallery-caption {
-            position: absolute;
-            bottom: 0; left: 0; right: 0;
-            background: linear-gradient(transparent, rgba(0,0,0,0.8));
-            color: white;
-            padding: 1rem;
-            font-weight: 600;
-            font-size: 0.9rem;
+        .hero { height: auto; min-height: 100svh; padding: 3rem 1.5rem; }
+        section[id] { scroll-margin-top: 100px; }
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+        .quiz-section { width: min(600px, calc(100% - 32px)); }
+        .gallery {
+            width: min(960px, calc(100% - 48px));
+            margin: 5rem auto;
+            padding: clamp(1rem, 4vw, 2.5rem);
             text-align: center;
+            border: 1px solid #ff69b450;
+            border-radius: 28px;
+            background: radial-gradient(ellipse at top, #9932cc25, transparent), var(--card-bg);
+            box-shadow: 0 16px 60px #0004;
+        }
+        .gallery-intro { color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .gallery-viewport { overflow: hidden; border-radius: 20px; touch-action: pan-y; }
+        .gallery-track { display: flex; transition: transform 0.45s ease; }
+        .gallery-item { flex: 0 0 100%; min-width: 0; margin: 0; }
+        .gallery-img {
+            display: block;
+            width: 100%;
+            height: clamp(240px, 50vw, 480px);
+            object-fit: contain;
+            background: #0a0a1280;
+            border-radius: 20px;
+        }
+        .gallery-caption { padding: 1rem; color: var(--text-secondary); }
+        .gallery-controls { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 1rem; }
+        .gallery-arrow {
+            width: 48px; height: 48px;
+            border: 1px solid var(--angela-pink);
+            border-radius: 50%;
+            background: #ff69b418;
+            color: white; font-size: 1.5rem; cursor: pointer;
+        }
+        .gallery-arrow:hover { background: var(--angela-purple); }
+        button:focus-visible, a:focus-visible, .gallery:focus-visible { outline: 3px solid var(--angela-gold); outline-offset: 5px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
         }
         .social {
             text-align: center;
@@ -402,14 +391,23 @@
         <div class="quiz-result" id="quiz-result"></div>
         <button class="cta-button" style="margin-top: 1rem;" onclick="nextQuestion()">Sonraki Soru ➡️</button>
     </section>
-    <section id="gallery" class="gallery">
-        <h2 class="section-title">📸 Angela Koleksiyonu</h2>
-        <p style="text-align: center; color: var(--text-secondary); margin-bottom: 1rem;">👈👉 Sol-sağ kaydırarak görüntüleyebilirsin</p>
-        <div class="gallery-item"><img src="angela1.jpg" alt="Angela MLBB" class="gallery-img"><div class="gallery-caption">Angela 🎀</div></div>
-        <div class="gallery-item"><img src="angela2.webp" alt="Angela MLBB" class="gallery-img"><div class="gallery-caption">Angela 🌸</div></div>
-        <div class="gallery-item"><img src="angela3.jpg" alt="Angela MLBB" class="gallery-img"><div class="gallery-caption">Angela ✨</div></div>
-        <div class="gallery-item"><img src="angela4.jpg" alt="Angela MLBB" class="gallery-img"><div class="gallery-caption">Angela 💖</div></div>
-        <div class="gallery-item"><img src="angela5.jfif" alt="Angela MLBB" class="gallery-img"><div class="gallery-caption">Angela 👑</div></div>
+    <section id="gallery" class="gallery" aria-labelledby="gallery-title" aria-roledescription="karusel" tabindex="0">
+        <h2 id="gallery-title" class="section-title">📸 Angela Koleksiyonu</h2>
+        <p class="gallery-intro">Medine'nin renkli Angela dünyası. Oklarla veya parmağınla kaydırarak keşfet! 🎀</p>
+        <div class="gallery-viewport" id="gallery-viewport">
+            <div class="gallery-track" id="gallery-track">
+                <figure class="gallery-item"><img src="angela1.png" alt="Angela koleksiyonu, birinci görsel" class="gallery-img" loading="lazy"><figcaption class="gallery-caption">Angela 🎀</figcaption></figure>
+                <figure class="gallery-item"><img src="angela2.webp" alt="Angela koleksiyonu, ikinci görsel" class="gallery-img" loading="lazy"><figcaption class="gallery-caption">Pembe bir dünya 🌸</figcaption></figure>
+                <figure class="gallery-item"><img src="angela3.jpg" alt="Angela koleksiyonu, üçüncü görsel" class="gallery-img" loading="lazy"><figcaption class="gallery-caption">Biraz Angela sihri ✨</figcaption></figure>
+                <figure class="gallery-item"><img src="angela4.jpg" alt="Angela koleksiyonu, dördüncü görsel" class="gallery-img" loading="lazy"><figcaption class="gallery-caption">Takımın kalbi 💖</figcaption></figure>
+                <figure class="gallery-item"><img src="angela5.jfif" alt="Angela koleksiyonu, beşinci görsel" class="gallery-img" loading="lazy"><figcaption class="gallery-caption">Kraliçe sahnede 👑</figcaption></figure>
+            </div>
+        </div>
+        <div class="gallery-controls">
+            <button type="button" class="gallery-arrow" id="gallery-prev" aria-label="Önceki fotoğraf" aria-controls="gallery-track">❮</button>
+            <span id="gallery-counter" role="status" aria-live="polite">1 / 5</span>
+            <button type="button" class="gallery-arrow" id="gallery-next" aria-label="Sonraki fotoğraf" aria-controls="gallery-track">❯</button>
+        </div>
     </section>
     <section id="social" class="social">
         <h2 class="section-title">🤝 İletişim</h2>
@@ -547,8 +545,51 @@
             if (nBtn) nBtn.disabled = false;
         }
 
+        function initGallery() {
+            const gallery = document.getElementById('gallery');
+            const track = document.getElementById('gallery-track');
+            const slides = Array.from(track.children);
+            const counter = document.getElementById('gallery-counter');
+            const viewport = document.getElementById('gallery-viewport');
+            let currentSlide = 0;
+            let touchStart = null;
+
+            function showSlide(index) {
+                currentSlide = (index + slides.length) % slides.length;
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                counter.textContent = `${currentSlide + 1} / ${slides.length}`;
+                slides.forEach((slide, i) => {
+                    slide.setAttribute('aria-hidden', String(i !== currentSlide));
+                });
+            }
+
+            document.getElementById('gallery-prev').addEventListener('click', () => showSlide(currentSlide - 1));
+            document.getElementById('gallery-next').addEventListener('click', () => showSlide(currentSlide + 1));
+            gallery.addEventListener('keydown', event => {
+                if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    showSlide(currentSlide + (event.key === 'ArrowRight' ? 1 : -1));
+                }
+            });
+            viewport.addEventListener('touchstart', event => {
+                touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+            }, { passive: true });
+            viewport.addEventListener('touchend', event => {
+                if (!touchStart) return;
+                const dx = event.changedTouches[0].clientX - touchStart.x;
+                const dy = event.changedTouches[0].clientY - touchStart.y;
+                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                    showSlide(currentSlide + (dx < 0 ? 1 : -1));
+                }
+                touchStart = null;
+            }, { passive: true });
+            viewport.addEventListener('touchcancel', () => { touchStart = null; });
+            showSlide(0);
+        }
+
         window.onload = () => {
             createStars();
+            initGallery();
         };
 
         window.onresize = () => {
